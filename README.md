@@ -13,7 +13,7 @@ free -m
 ```
 
 Runs **fully offline on your CPU** with a small fine-tuned model
-([omniscry/linux-admin-copilot-0.5b](https://huggingface.co/omniscry/linux-admin-copilot-0.5b)).
+([omniscry/linux-admin-copilot-1.5b](https://huggingface.co/omniscry/linux-admin-copilot-1.5b)).
 No API keys, nothing leaves your machine.
 
 ## Install
@@ -30,7 +30,8 @@ cd linux-admin-copilot
 bash install.sh
 ```
 
-Needs Linux, Python 3.9+, and about 3 GB of disk (Python packages + model).
+Needs Linux, Python 3.10+, about 5 GB of disk (Python packages + model) and about 4 GB of free RAM.
+Re-running the installer upgrades an existing install, including the model.
 
 ## Usage
 
@@ -55,10 +56,11 @@ bash uninstall.sh
 
 ## How it works
 
-[Qwen2.5-Coder-0.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B) fine-tuned on about
-27K intent → command pairs from NL2Bash, NLC2CMD, mecha-org/linux-command-dataset and
-tldr-pages. See the [model card](https://huggingface.co/omniscry/linux-admin-copilot-0.5b)
-for training details, data licenses and known limitations.
+[Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)
+fine-tuned on request → command pairs built from
+[tldr-pages](https://github.com/tldr-pages/tldr) (CC BY 4.0). See the
+[model card](https://huggingface.co/omniscry/linux-admin-copilot-1.5b) for details and known
+limitations.
 
 ## Contributing
 
@@ -67,7 +69,8 @@ expected. These become training data for the next version.
 
 ## License
 
-Apache 2.0. Model and dataset licenses are listed on the model card.
+Apache 2.0. The model is Apache 2.0; its training data comes from tldr-pages, licensed
+CC BY 4.0.
 
 ## About
 
